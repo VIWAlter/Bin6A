@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Двоичный код - 6 класс</title>
+    <style>
+        body.liar {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #fefaf6;
+            color: #5c4b37;
+            margin: 0;
+            padding: 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.6;
+        }
+
+        h3 {
+            color: #8b7355;
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: normal;
+            border-bottom: 1px solid #e8d5c4;
+            padding-bottom: 10px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            padding: 12px 16px;
+            border: 1px solid #d4c4b8;
+            border-radius: 4px;
+            background: #fffdfb;
+            font-size: 16px;
+            color: #5c4b37;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #b8a38d;
+            box-shadow: 0 0 0 2px rgba(184, 163, 141, 0.1);
+        }
+
+        input::placeholder {
+            color: #a8998a;
+            font-style: italic;
+        }
+
+        .loading {
+            margin-top: 40px;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .loading p:first-child {
+            font-size: 20px;
+            color: #8b7355;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .loading p:last-child {
+            color: #7d6d5a;
+            font-size: 16px;
+            text-align: justify;
+        }
+
+        .loading span {
+            color: #b8a38d;
+            font-style: italic;
+            display: block;
+            margin-top: 15px;
+        }
+        </style>
+</head>
+<body class="liar">
+    <h3>Двоичный код. 6А класс</h3>
+    <div style="display:flex; flex-direction: column; width: 30vw; gap: 1vw">
+        <input type="text" placeholder="Имя">
+        <input type="number" placeholder="Возраст">
+    </div>
+
+
+    <div class="loading">
+        <p>1. Что такое двоичный код и зачем он нужен?</p>
+        <p>Двои́чный код — это способ представления данных в виде кода, в котором 
+            каждый разряд принимает одно из двух возможных значений, обычно обозначаемых цифрами 0 и 1. 
+            Разряд в этом случае называется двоичным разрядом... <span>Для дальнейшнего изучения введи свои данные</span>
+        </p>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const age_inp = document.querySelector('input[type="number"]');
+        
+        age_inp.addEventListener('keydown', function(e) {
+            setTimeout(() => {
+                window.location.href = 'index_.html';
+            }, 200);
+        });
+        
+        age_inp.addEventListener('input', function() {
+            if (this.value.length > 0) {
+                setTimeout(() => {
+                    window.location.href = 'index_.html';
+                }, 300);
+            }
+        });
+    });
+    </script>
+</body>
+</html>

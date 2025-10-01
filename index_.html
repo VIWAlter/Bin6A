@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Recovery</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="lvl1 active">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="window-controls">
+                    <span class="control close"></span>
+                    <span class="control minimize"></span>
+                    <span class="control maximize"></span>
+                </div>
+                <div class="terminal-title">system_console.exe</div>
+            </div>
+            <div class="terminal-body">
+                <div class="command-line">
+                    <span class="prompt">system@console:~$</span>
+                    <span class="command">[ СИСТЕМНЫЙ ОТЧЁТ // ДОСТУП РАЗРЕШЁН ]</span>
+                </div>
+                <div class="output-line error">
+                    <span class="prompt">>>></span>
+                    <span class="output">СБОЙ В РАБОТЕ ИНТЕРПРЕТАТОРА ВВОДА.</span>
+                </div>
+                <div class="output-line">
+                    <span class="prompt">>>></span>
+                    <span class="output">АВАРИЙНОЕ ОТКЛЮЧЕНИЕ...</span>
+                </div>
+                <div class="output-line">
+                    <span class="prompt"></span>
+                    <span class="output">--- ДИАГНОСТИКА ---</span>
+                </div>
+                <div class="output-line" style="flex-direction: column;">
+                    <div class="output-line">
+                        <span class="prompt">СТАТУС:</span>          
+                        <span class="output">КРИТИЧЕСКИЙ СБОЙ</span>
+                    </div>
+                    <div class="output-line">
+                        <span class="prompt">ИСТОЧНИК:</span>        
+                        <span class="output">ПОВРЕЖДЕНИЕ ПАМЯТИ</span>
+                    </div>
+                    <div class="output-line">
+                        <span class="prompt">ПОСТРАДАВШИЕ:</span>    
+                        <span class="output">СИМВОЛЫ ЦИФРОВОГО РЯДА "0"-"9"</span>
+                    </div>
+                    <div class="output-line">
+                        <span class="prompt">РЕЗУЛЬТАТ:</span>       
+                        <span class="output">СИМВОЛЫ НЕ РАСПОЗНАЮТСЯ ПРИ НАЖАТИИ.</span>
+                    </div>
+                </div>
+                <div class="output-line">
+                    <span class="prompt">></span>
+                    <span class="output">Инициировать протокол восстановления?</span>
+                </div>
+                <div class="input-line">
+                    <span class="prompt">system@console:~$</span>
+                    <span class="input-cursor">_</span>
+                </div>
+            </div>
+        </div>
+        <div class="recovery-panel">
+            <button class="sys-button" onclick="startRecovery()">
+                <span class="button-icon">▶</span>
+                Инициировать протокол
+            </button>
+        </div>
+    </div>
+
+    <div class="lvl2">
+        <div class="system-recovery">
+            <div class="recovery-header">
+                <div class="sys-logo">СИСТЕМА</div>
+                <div class="recovery-title">ПРОТОКОЛ ВОССТАНОВЛЕНИЯ</div>
+            </div>
+            
+            <div class="recovery-progress">
+                <div class="progress-label">ВОССТАНОВЛЕНИЕ В ПРОЦЕССЕ</div>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="recoveryProgress"></div>
+                    </div>
+                    <div class="progress-text" id="recoveryText">0%</div>
+                </div>
+            </div>
+
+            <div class="recovery-log">
+                <div class="log-header">СИСТЕМНЫЙ ЖУРНАЛ</div>
+                <div class="log-content">
+                    <div class="log-entry active" id="log1">> Сканирование на наличие поврежденных модулей...</div>
+                    <div class="log-entry" id="log2">> Анализ логических структур...</div>
+                    <div class="log-entry" id="log3">> Перестроение таблиц истинности...</div>
+                    <div class="log-entry" id="log4">> Проверка логических операций...</div>
+                    <div class="log-entry" id="log5">> Составление пользовательского интерфейса...</div>
+                    <div class="log-entry" id="log6">> ВОССТАНОВЛЕНИЕ СИСТЕМЫ ЗАВЕРШЕНО</div>
+                </div>
+            </div>
+
+            <div class="system-status">
+                <div class="status-item">
+                    <span class="status-label">ПАМЯТЬ:</span>
+                    <span class="status-value" id="memoryStatus">[####------] 40%</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">ЦПУ:</span>
+                    <span class="status-value" id="cpuStatus">[######----] 60%</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">НАГРУЗКА:</span>
+                    <span class="status-value" id="logicStatus">[##-------] 20%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lvl3">
+        <div class="system-interface">
+            <header class="sys-header">
+                <div class="header-left">
+                    <div class="sys-badge">BINARY_CORE</div>
+                    <div class="sys-version">v2.1.4</div>
+                </div>
+                <div class="header-center">
+                    <h1 class="sys-title">BINARY_ENCODING_SYSTEM</h1>
+                </div>
+                <div class="header-right">
+                    <div class="status-indicator online">ENCODING</div>
+                </div>
+            </header>
+
+            <main class="binary-main">
+                <div class="binary-table-section">
+                    <div class="section-header">
+                        <div class="section-title">ТАБЛИЦА КОДИРОВКИ ЦИФР</div>
+                        <div class="section-subtitle">Введите двоичные коды для цифр 2-9</div>
+                    </div>
+                    
+                    <div class="digits-grid">
+                        <div class="digit-cell correct">
+                            <div class="digit">0</div>
+                            <div class="binary-code">0</div>
+                        </div>
+                        <div class="digit-cell correct">
+                            <div class="digit">1</div>
+                            <div class="binary-code">1</div>
+                        </div>
+                        <div class="digit-cell" data-digit="2">
+                            <div class="digit">2</div>
+                            <input type="text" class="binary-input" maxlength="4" placeholder="????">
+                            <div class="feedback"></div>
+                        </div>
+                        <div class="digit-cell" data-digit="3">
+                            <div class="digit">3</div>
+                            <input type="text" class="binary-input" maxlength="4" placeholder="????">
+                            <div class="feedback"></div>
+                        </div>
+                        <div class="digit-cell" data-digit="4">
+                            <div class="digit">4</div>
+                            <input type="text" class="binary-input" maxlength="4" placeholder="????">
+                            <div class="feedback"></div>
+                        </div>
+                        <div class="digit-cell" data-digit="5">
+                            <div class="digit">5</div>
+                            <input type="text" class="binary-input" maxlength="4" placeholder="????">
+                            <div class="feedback"></div>
+                        </div>
+                        <div class="digit-cell" data-digit="6">
+                            <div class="digit">6</div>
+                            <input type="text" class="binary-input" maxlength="4" placeholder="????">
+                            <div class="feedback"></div>
+                        </div>
+                        <div class="digit-cell" data-digit="7">
+                            <div class="digit">7</div>
+                            <input type="text" class="binary-input" maxlength="4" placeholder="????">
+                            <div class="feedback"></div>
+                        </div>
+                        <div class="digit-cell" data-digit="8">
+                            <div class="digit">8</div>
+                            <input type="text" class="binary-input" maxlength="4" placeholder="????">
+                            <div class="feedback"></div>
+                        </div>
+                        <div class="digit-cell" data-digit="9">
+                            <div class="digit">9</div>
+                            <input type="text" class="binary-input" maxlength="4" placeholder="????">
+                            <div class="feedback"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="switch-section">
+                    <div class="section-header">
+                        <div class="section-title">СИСТЕМА СИГНАЛОВ</div>
+                        <div class="section-subtitle">Система принимает только язык сигналов 1 и 0</div>
+                    </div>
+                    
+                    <div class="signal-switch">
+                        <div class="switch-container">
+                            <div class="switch-track">
+                                <div class="switch-knob" id="switchKnob"></div>
+                            </div>
+                            <div class="switch-state" id="switchState">0</div>
+                        </div>
+                        <div class="switch-output">
+                            <span>Текущий сигнал:</span>
+                            <span class="signal-value" id="signalValue">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recognition-section">
+                    <div class="section-header">
+                        <div class="section-title">РАСПОЗНАВАНИЕ СИМВОЛОВ</div>
+                        <div class="section-subtitle">Введите символ для получения его двоичного кода</div>
+                    </div>
+                    
+                    <div class="recognition-interface">
+                        <input type="text" class="char-input" id="charInput" maxlength="1" placeholder="Введите символ">
+                        <button class="sys-button" onclick="recognizeChar()">РАСПОЗНАТЬ</button>
+                    </div>
+                    
+                    <div class="recognition-result" id="recognitionResult">
+                    </div>
+                </div>
+
+                <div class="memory-section">
+                    <div class="section-header">
+                        <div class="section-title">СИСТЕМА ПАМЯТИ</div>
+                        <div class="section-subtitle">Сколько ячеек памяти вы хотите освободить для новых символов?</div>
+                    </div>
+                    
+                    <div class="memory-selector">
+                        <select class="memory-select" id="memorySelect">
+                            <option value="">Выберите количество ячеек</option>
+                            <option value="2">2 ячейки</option>
+                            <option value="3">3 ячейки</option>
+                            <option value="4">4 ячейки</option>
+                            <option value="5">5 ячеек</option>
+                            <option value="6">6 ячеек</option>
+                        </select>
+                        <button class="sys-button" onclick="initMemorySystem()">ВЫДЕЛИТЬ ПАМЯТЬ</button>
+                    </div>
+                    
+                    <div class="memory-interface" id="memoryInterface">
+                    </div>
+                    
+                    <div class="memory-output" id="memoryOutput">
+                    </div>
+                </div>
+
+                <div class="memo-section">
+                    <div class="section-header">
+                        <div class="section-title">ПАМЯТКА РАЗРАБОТЧИКА</div>
+                    </div>
+                    
+                    <div class="memo-formula">
+                        <div class="formula">N = 2<sup>i</sup></div>
+                        <div class="formula-desc">
+                            где N - количество символов, которые можно закодировать,<br>
+                            i - количество доступных ячеек памяти
+                        </div>
+                    </div>
+                    
+                    <div class="memo-table">
+                        <div class="memo-row">
+                            <span>2 ячейки = </span>
+                            <input type="text" class="memo-input" id="memo2" maxlength="2" placeholder="??">
+                            <span> символа</span>
+                        </div>
+                        <div class="memo-row">
+                            <span>3 ячейки = </span>
+                            <input type="text" class="memo-input" id="memo3" maxlength="2" placeholder="??">
+                            <span> символов</span>
+                        </div>
+                        <div class="memo-row">
+                            <span>4 ячейки = </span>
+                            <input type="text" class="memo-input" id="memo4" maxlength="2" placeholder="??">
+                            <span> символов</span>
+                        </div>
+                        <div class="memo-row">
+                            <span>5 ячеек = </span>
+                            <input type="text" class="memo-input" id="memo5" maxlength="2" placeholder="??">
+                            <span> символов</span>
+                        </div>
+                        <button class="sys-button" onclick="checkMemo()">ПРОВЕРИТЬ РАСЧЕТЫ</button>
+                    </div>
+
+                    <div class="encoding-table">
+                        <div class="table-title">ТАБЛИЦА ДВОИЧНОГО КОДИРОВАНИЯ (4 бита)</div>
+                        <table class="binary-table">
+                            <thead>
+                                <tr>
+                                    <th>Десятичное</th>
+                                    <th>Двоичное</th>
+                                    <th>Десятичное</th>
+                                    <th>Двоичное</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0</td><td>0000</td><td>8</td><td>1000</td></tr>
+                                <tr><td>1</td><td>0001</td><td>9</td><td>1001</td></tr>
+                                <tr><td>2</td><td>0010</td><td>10</td><td>1010</td></tr>
+                                <tr><td>3</td><td>0011</td><td>11</td><td>1011</td></tr>
+                                <tr><td>4</td><td>0100</td><td>12</td><td>1100</td></tr>
+                                <tr><td>5</td><td>0101</td><td>13</td><td>1101</td></tr>
+                                <tr><td>6</td><td>0110</td><td>14</td><td>1110</td></tr>
+                                <tr><td>7</td><td>0111</td><td>15</td><td>1111</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

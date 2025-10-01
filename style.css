@@ -1,0 +1,690 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'JetBrains Mono', monospace;
+    background: #0a0a0a;
+    color: #00ff00;
+    line-height: 1.4;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-weight: 400;
+}
+
+.lvl1, .lvl2, .lvl3 {
+    display: none;
+    min-height: 100vh;
+}
+
+.lvl1.active, .lvl2.active, .lvl3.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.lvl1 {
+    background: #000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    gap: 30px;
+}
+
+.terminal-window {
+    width: 100%;
+    max-width: 800px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.terminal-header {
+    background: #222;
+    padding: 12px 20px;
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.control {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #555;
+}
+
+.control.close { background: #ff5f57; }
+.control.minimize { background: #ffbd2e; }
+.control.maximize { background: #28ca42; }
+
+.terminal-title {
+    color: #888;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.terminal-body {
+    padding: 30px;
+    background: #000;
+}
+
+.command-line, .output-line, .input-line {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.prompt {
+    color: #00ff00;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.command {
+    color: #fff;
+    font-weight: 500;
+}
+
+.output {
+    color: #ccc;
+    line-height: 1.5;
+}
+
+.output.error {
+    color: #ff4444;
+    font-weight: 600;
+}
+
+.input-cursor {
+    color: #00ff00;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.recovery-panel {
+    text-align: center;
+}
+
+.sys-button {
+    background: #111;
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    padding: 15px 30px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sys-button:hover {
+    background: #00ff00;
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+}
+
+.button-icon {
+    font-size: 0.8rem;
+}
+
+.lvl2 {
+    background: #000;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.system-recovery {
+    width: 100%;
+    max-width: 900px;
+    border: 1px solid #333;
+    padding: 40px;
+    background: #111;
+}
+
+.recovery-header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 20px;
+}
+
+.sys-logo {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.recovery-title {
+    font-size: 1.2rem;
+    color: #00ff00;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.recovery-progress {
+    margin-bottom: 40px;
+}
+
+.progress-label {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: #222;
+    border: 1px solid #333;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #00ff00;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    color: #00ff00;
+    font-weight: 600;
+    min-width: 50px;
+}
+
+.recovery-log {
+    margin-bottom: 40px;
+    border: 1px solid #333;
+    background: #000;
+}
+
+.log-header {
+    background: #222;
+    padding: 12px 20px;
+    color: #888;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #333;
+}
+
+.log-content {
+    padding: 20px;
+    min-height: 200px;
+}
+
+.log-entry {
+    color: #ccc;
+    margin-bottom: 8px;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.log-entry.active {
+    opacity: 1;
+    color: #00ff00;
+}
+
+.system-status {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.status-label {
+    color: #888;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.status-value {
+    color: #00ff00;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.sys-footer {
+    background: #111;
+    border-top: 1px solid #333;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-text {
+    color: #888;
+    font-size: 0.8rem;
+}
+
+.footer-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.stat {
+    color: #00ff00;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+
+
+
+
+.binary-main {
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-header {
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    color: #00ff00;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-subtitle {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.digits-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.digit-cell {
+    border: 1px solid #333;
+    padding: 20px;
+    text-align: center;
+    background: #111;
+    transition: all 0.3s ease;
+}
+
+.digit-cell.correct {
+    border-color: #00ff00;
+    background: rgba(0, 255, 0, 0.05);
+}
+
+.digit-cell.incorrect {
+    border-color: #ff4444;
+    background: rgba(255, 68, 68, 0.05);
+}
+
+.digit {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.binary-code {
+    color: #00ff00;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.binary-input {
+    background: #000;
+    border: 1px solid #333;
+    color: #00ff00;
+    padding: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    text-align: center;
+    width: 80px;
+    margin: 0 auto;
+}
+
+.binary-input:focus {
+    outline: none;
+    border-color: #00ff00;
+}
+
+.feedback {
+    font-size: 0.8rem;
+    margin-top: 8px;
+    min-height: 16px;
+}
+
+.feedback.correct {
+    color: #00ff00;
+}
+
+.feedback.incorrect {
+    color: #ff4444;
+}
+
+.switch-section {
+    margin-bottom: 40px;
+}
+
+.signal-switch {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    justify-content: center;
+}
+
+.switch-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.switch-track {
+    width: 60px;
+    height: 30px;
+    background: #333;
+    border-radius: 15px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.switch-track.active {
+    background: #00ff00;
+}
+
+.switch-knob {
+    width: 26px;
+    height: 26px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: all 0.3s ease;
+}
+
+.switch-track.active .switch-knob {
+    left: 32px;
+}
+
+.switch-state {
+    color: #00ff00;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    min-width: 30px;
+}
+
+.switch-output {
+    color: #888;
+}
+
+.signal-value {
+    color: #00ff00;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.recognition-section {
+    margin-bottom: 40px;
+}
+
+.recognition-interface {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.char-input {
+    background: #000;
+    border: 1px solid #333;
+    color: #00ff00;
+    padding: 10px 15px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    width: 100px;
+    text-align: center;
+}
+
+.char-input:focus {
+    outline: none;
+    border-color: #00ff00;
+}
+
+.recognition-result {
+    min-height: 60px;
+}
+
+.result-message {
+    padding: 15px;
+    border: 1px solid;
+    margin-bottom: 10px;
+}
+
+.result-success {
+    border-color: #00ff00;
+    background: rgba(0, 255, 0, 0.05);
+    color: #00ff00;
+}
+
+.result-error {
+    border-color: #ff4444;
+    background: rgba(255, 68, 68, 0.05);
+    color: #ff4444;
+}
+
+.memory-section {
+    margin-bottom: 40px;
+}
+
+.memory-selector {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.memory-select {
+    background: #000;
+    border: 1px solid #333;
+    color: #00ff00;
+    padding: 10px 15px;
+    font-family: 'JetBrains Mono', monospace;
+    min-width: 200px;
+}
+
+.memory-interface {
+    margin-bottom: 20px;
+}
+
+.cells-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.memory-cell {
+    width: 50px;
+    height: 50px;
+    border: 1px solid #333;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cell-input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    color: #00ff00;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.2rem;
+    text-align: center;
+    outline: none;
+}
+
+.cell-input:focus {
+    background: rgba(0, 255, 0, 0.1);
+}
+
+.memory-output {
+    min-height: 40px;
+}
+
+.sequence-output {
+    color: #00ff00;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 8px;
+}
+
+.limit-message {
+    color: #ff4444;
+    font-weight: 600;
+}
+
+.memo-section {
+    margin-bottom: 40px;
+}
+
+.memo-formula {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #111;
+    border: 1px solid #333;
+}
+
+.formula {
+    font-size: 2rem;
+    color: #00ff00;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.formula-desc {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.memo-table {
+    margin-bottom: 30px;
+}
+
+.memo-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #222;
+}
+
+.memo-input {
+    background: #000;
+    border: 1px solid #333;
+    color: #00ff00;
+    padding: 5px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    width: 50px;
+    text-align: center;
+}
+
+.memo-input.correct {
+    border-color: #00ff00;
+    background: rgba(0, 255, 0, 0.05);
+}
+
+.memo-input.incorrect {
+    border-color: #ff4444;
+    background: rgba(255, 68, 68, 0.05);
+}
+
+.encoding-table {
+    margin-top: 30px;
+}
+
+.table-title {
+    color: #00ff00;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.binary-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #111;
+}
+
+.binary-table th,
+.binary-table td {
+    border: 1px solid #333;
+    padding: 12px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.binary-table th {
+    background: #222;
+    color: #00ff00;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.binary-table td {
+    color: #ccc;
+}
+
+.binary-table tr:nth-child(even) {
+    background: #0a0a0a;
+}
